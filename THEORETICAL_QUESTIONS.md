@@ -48,7 +48,8 @@ In this project the same approach is applied for:
 - Users
 - Orders
 - Categories
-2. Differences between JPA and Hibernate and when would you use each?
+
+## 2. Differences between JPA and Hibernate and when would you use each?
 JPA
 JPA (Java Persistence API) is a specification that defines a standard way to map Java objects to relational databases.
 
@@ -86,7 +87,8 @@ JpaRepository<ProductEntity, Long>
 Internally Hibernate handles the persistence.
 
 Hibernate specific features should only be used when advanced functionality is required.
-3. What advantages does React offer compared to other frontend frameworks?
+
+## 3. What advantages does React offer compared to other frontend frameworks?
 React provides several advantages:
 Component-based architecture
 The application can be divided into reusable components.
@@ -118,7 +120,8 @@ Developers can choose:
 This makes it adaptable to different project requirements.
 Strong community and support
 React has extensive documentation, libraries and community support.
-4. Explain how you would organize your time over 2 days to deliver this assignment.
+
+## 4. Explain how you would organize your time over 2 days to deliver this assignment.
 I would divide the work into phases.
 Day 1 - Backend and Core Functionality
 Morning
