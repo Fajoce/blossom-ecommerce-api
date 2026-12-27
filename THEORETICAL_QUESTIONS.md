@@ -49,7 +49,7 @@ In this project the same approach is applied for:
 - Orders
 - Categories
 
-## 2. Differences between JPA and Hibernate and when would you use each?
+##  2. Differences between JPA and Hibernate and when would you use each?
 JPA
 JPA (Java Persistence API) is a specification that defines a standard way to map Java objects to relational databases.
 
