@@ -3,22 +3,35 @@ services:
   postgres:
     image: postgres:16
     container_name: ecommerce-postgres
+
     environment:
       POSTGRES_DB: ecommerce
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: 13579
+
     ports:
       - "5432:5432"
 
 
   api:
+
     image: blossom-ecommerce
+
     container_name: ecommerce-api
+
+    build:
+      context: .
+
     depends_on:
       - postgres
+
     ports:
       - "8081:8080"
+
     environment:
+
       DB_URL: jdbc:postgresql://postgres:5432/ecommerce
+
       DB_USERNAME: postgres
+
       DB_PASSWORD: 13579
