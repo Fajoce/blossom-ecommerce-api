@@ -79,6 +79,11 @@ class CreateOrderServiceTest {
         when(productRepository.findById(1L))
                 .thenReturn(Optional.of(product));
 
+        when(productRepository.decreaseStock(
+                anyLong(),
+                anyInt()
+        ))
+                .thenReturn(true);
 
         when(orderRepository.save(any()))
                 .thenAnswer(invocation ->

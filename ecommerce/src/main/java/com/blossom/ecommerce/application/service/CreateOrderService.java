@@ -13,6 +13,7 @@ import com.blossom.ecommerce.domain.repository.ProductRepository;
 import com.blossom.ecommerce.domain.repository.UserRepository;
 import com.blossom.ecommerce.infrastructure.security.AuthenticatedUser;
 import com.blossom.ecommerce.application.security.CurrentUserService;
+import jakarta.transaction.Transactional;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
@@ -41,6 +42,7 @@ public class CreateOrderService implements CreateOrderUseCase {
     }
 
     @Override
+    @Transactional
     public OrderResponse execute(
             CreateOrderRequest request
     ){
@@ -85,6 +87,14 @@ public class CreateOrderService implements CreateOrderUseCase {
             OrderItemRequest request
     ){
 
+        if(request.quantity() == null || request.quantity() <= 0){
+
+            throw new RuntimeException(
+                    "Quantity must be greater than zero"
+            );
+        }
+
+
         Product product =
                 productRepository.findById(
                                 request.productId()
@@ -94,21 +104,28 @@ public class CreateOrderService implements CreateOrderUseCase {
                                         "Product not found"
                                 )
                         );
-        product.decreaseStock(
-                request.quantity()
-        );
-        if(request.quantity() == null || request.quantity() <= 0){
+
+
+        boolean updated =
+                productRepository.decreaseStock(
+                        request.productId(),
+                        request.quantity()
+                );
+
+
+        if(!updated){
 
             throw new RuntimeException(
-                    "Quantity must be greater than zero"
+                    "Insufficient stock for product: "
+                            + product.getName()
             );
-
         }
+
+
         return new OrderItem(
                 product,
                 request.quantity()
         );
-
     }
 
 }

@@ -163,4 +163,17 @@ public class JpaProductRepository
                 mapper.toEntity(product);
         repository.delete(entity);
     }
+
+    @Override
+    public boolean decreaseStock(Long id, Integer quantity) {
+
+        int updated =
+                repository.decreaseStock(
+                        id,
+                        quantity
+                );
+
+        return updated > 0;
+    }
+
 }

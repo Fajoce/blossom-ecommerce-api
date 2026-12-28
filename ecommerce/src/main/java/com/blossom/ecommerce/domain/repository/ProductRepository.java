@@ -41,8 +41,11 @@ public interface ProductRepository {
             BigDecimal maxPrice
     );
 
-
     void delete(Product product);
+    boolean decreaseStock(
+            Long id,
+            Integer quantity
+    );
 
 }
 
