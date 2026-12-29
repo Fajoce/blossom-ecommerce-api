@@ -37,6 +37,8 @@ class OrderControllerTest {
                 new OrderResponse(
                         1L,
                         2L,
+                        "Nicolle",
+                        "nicolle@test.com",
                         "CREATED",
                         new BigDecimal("2000"),
                         List.of(),

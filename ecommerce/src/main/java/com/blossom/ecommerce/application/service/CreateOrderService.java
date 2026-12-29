@@ -2,6 +2,7 @@ package com.blossom.ecommerce.application.service;
 
 import com.blossom.ecommerce.application.dto.request.CreateOrderRequest;
 import com.blossom.ecommerce.application.dto.request.OrderItemRequest;
+import com.blossom.ecommerce.application.dto.response.OrderItemResponse;
 import com.blossom.ecommerce.application.dto.response.OrderResponse;
 import com.blossom.ecommerce.application.usecase.CreateOrderUseCase;
 import com.blossom.ecommerce.domain.exception.InsufficientStockException;
@@ -19,6 +20,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -77,10 +79,27 @@ public class CreateOrderService implements CreateOrderUseCase {
         return new OrderResponse(
                 saved.getId(),
                 saved.getUser().getId(),
+                saved.getUser().getFirstName()
+                        + " "
+                        + saved.getUser().getLastName(),
+                saved.getUser().getEmail(),
                 saved.getStatus(),
                 saved.getTotalAmount(),
-                List.of(),
-                null
+
+                saved.getItems()
+                        .stream()
+                        .map(item -> new OrderItemResponse(
+                                item.getProduct().getId(),
+                                item.getProduct().getName(),
+                                item.getQuantity(),
+                                item.getProduct().getPrice(),
+                                item.getSubtotal(),
+                                null,
+                                null
+                        ))
+                        .toList(),
+
+                LocalDateTime.now()
         );
     }
     private OrderItem createItem(

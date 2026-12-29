@@ -45,36 +45,29 @@ public class GetOrderByIdService
         }
 
         return new OrderResponse(
-
                 order.getId(),
-
                 order.getUser().getId(),
-
+                order.getUser().getFirstName(),
+                order.getUser().getEmail(),
                 order.getStatus(),
-
                 order.getTotalAmount(),
 
                 order.getItems()
                         .stream()
                         .map(item ->
                                 new OrderItemResponse(
-
                                         item.getProduct().getId(),
-
                                         item.getProduct().getName(),
-
                                         item.getQuantity(),
-
                                         item.getPrice(),
-
-                                        item.getSubtotal()
-
+                                        item.getSubtotal(),
+                                        null,
+                                        null
                                 )
                         )
                         .toList(),
 
                 null
-
         );
 
     }

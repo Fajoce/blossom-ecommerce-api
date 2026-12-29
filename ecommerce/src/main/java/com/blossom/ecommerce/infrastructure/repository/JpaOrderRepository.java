@@ -38,32 +38,30 @@ public class JpaOrderRepository
 
     @Override
     public Order save(Order order){
+
         OrderEntity entity =
                 mapper.toEntity(order);
+
+
         order.getItems()
                 .forEach(item -> {
+
                     OrderItemEntity itemEntity =
                             orderItemMapper.toEntity(item);
+
+
                     ProductEntity productEntity =
                             entityManager.getReference(
                                     ProductEntity.class,
                                     item.getProduct().getId()
                             );
-
-
                     itemEntity.setProduct(productEntity);
 
-
-
                     entity.addItem(itemEntity);
-
-
                 });
-
         OrderEntity saved =
                 repository.saveAndFlush(entity);
-        return order;
-
+        return mapper.toDomain(saved);
     }
 
     @Override

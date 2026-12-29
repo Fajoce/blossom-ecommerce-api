@@ -30,6 +30,8 @@ public class GetUserOrdersService
                         new OrderResponse(
                                 order.getId(),
                                 order.getUser().getId(),
+                                order.getUser().getFirstName(),
+                                order.getUser().getEmail(),
                                 order.getStatus(),
                                 order.getTotalAmount(),
 
@@ -41,7 +43,9 @@ public class GetUserOrdersService
                                                         item.getProduct().getName(),
                                                         item.getQuantity(),
                                                         item.getPrice(),
-                                                        item.getSubtotal()
+                                                        item.getSubtotal(),
+                                                        null,
+                                                        null
                                                 )
                                         )
                                         .toList(),
