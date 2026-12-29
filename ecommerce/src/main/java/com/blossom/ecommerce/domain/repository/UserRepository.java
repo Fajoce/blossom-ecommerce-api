@@ -13,4 +13,5 @@ public interface UserRepository {
             String email
     );
     Optional<User> findById(Long id);
+    long count();
 }

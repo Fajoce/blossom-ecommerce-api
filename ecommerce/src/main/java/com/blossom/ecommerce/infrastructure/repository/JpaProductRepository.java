@@ -176,4 +176,15 @@ public class JpaProductRepository
         return updated > 0;
     }
 
+    @Override
+    public long count() {
+        return repository.count();
+    }
+
+
+    @Override
+    public long countByStockLessThanEqual(Integer stock) {
+        return repository.countByStockLessThanEqual(stock);
+    }
+
 }

@@ -13,23 +13,17 @@ import java.util.List;
 
 public interface SpringDataProductRepository
         extends JpaRepository<ProductEntity, Long> {
-
-
     List<ProductEntity> findByNameContainingIgnoreCase(
             String name
     );
-
-
     List<ProductEntity> findByCategoryId(
             Long categoryId
     );
-
-
     List<ProductEntity> findByPriceBetween(
             BigDecimal minPrice,
             BigDecimal maxPrice
     );
-
+    long countByStockLessThanEqual(Integer stock);
 
     List<ProductEntity>
     findByNameContainingIgnoreCaseAndCategoryIdAndPriceBetween(

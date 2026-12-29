@@ -12,6 +12,7 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import org.springframework.stereotype.Repository;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
@@ -79,6 +80,38 @@ public class JpaOrderRepository
                 .stream()
                 .map(mapper::toDomain)
                 .toList();
+    }
+
+    @Override
+    public long count() {
+
+        return repository.count();
+
+    }
+
+
+    @Override
+    public Optional<BigDecimal> sumTotalSales() {
+
+        return repository.sumTotalSales();
+
+    }
+
+    @Override
+    public List<Order> findRecentOrders() {
+
+        return repository
+                .findTop5ByOrderByCreatedAtDesc()
+                .stream()
+                .map(mapper::toDomain)
+                .toList();
+
+    }
+    @Override
+    public List<Object[]> getSalesByMonth() {
+
+        return repository.findSalesByMonth();
+
     }
 
 }

@@ -64,5 +64,10 @@ public class JpaUserRepository
 
     }
 
+    @Override
+    public long count() {
+        return repository.count();
+    }
+
 
 }

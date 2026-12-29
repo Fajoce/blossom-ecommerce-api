@@ -47,5 +47,9 @@ public interface ProductRepository {
             Integer quantity
     );
 
+    long count();
+
+    long countByStockLessThanEqual(Integer stock);
+
 }
 
