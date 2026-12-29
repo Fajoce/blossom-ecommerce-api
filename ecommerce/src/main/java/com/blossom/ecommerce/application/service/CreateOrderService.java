@@ -4,6 +4,7 @@ import com.blossom.ecommerce.application.dto.request.CreateOrderRequest;
 import com.blossom.ecommerce.application.dto.request.OrderItemRequest;
 import com.blossom.ecommerce.application.dto.response.OrderResponse;
 import com.blossom.ecommerce.application.usecase.CreateOrderUseCase;
+import com.blossom.ecommerce.domain.exception.InsufficientStockException;
 import com.blossom.ecommerce.domain.model.Order;
 import com.blossom.ecommerce.domain.model.OrderItem;
 import com.blossom.ecommerce.domain.model.Product;
@@ -82,11 +83,9 @@ public class CreateOrderService implements CreateOrderUseCase {
                 null
         );
     }
-
     private OrderItem createItem(
             OrderItemRequest request
     ){
-
         if(request.quantity() == null || request.quantity() <= 0){
 
             throw new RuntimeException(
@@ -112,15 +111,17 @@ public class CreateOrderService implements CreateOrderUseCase {
                         request.quantity()
                 );
 
-
         if(!updated){
 
-            throw new RuntimeException(
-                    "Insufficient stock for product: "
+            throw new InsufficientStockException(
+                    "Insufficient stock for product "
                             + product.getName()
+                            + ". Requested: "
+                            + request.quantity()
+                            + ", Available: "
+                            + product.getStock()
             );
         }
-
 
         return new OrderItem(
                 product,

@@ -1,5 +1,6 @@
 package com.blossom.ecommerce.presentation.exceptions;
 
+import com.blossom.ecommerce.domain.exception.InsufficientStockException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -34,6 +35,20 @@ public class GlobalExceptionHandler {
                                 "INTERNAL_ERROR",
                                 "Ocurrió un error inesperado. Por favor intente nuevamente."
 
+                        )
+                );
+    }
+    @ExceptionHandler(InsufficientStockException.class)
+    public ResponseEntity<?> handleInsufficientStock(
+            InsufficientStockException ex
+    ){
+
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(
+                        new ErrorResponse(
+                                "INSUFFICIENT_STOCK",
+                                ex.getMessage()
                         )
                 );
     }
