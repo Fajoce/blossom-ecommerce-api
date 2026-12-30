@@ -1,4 +1,4 @@
-package com.blossom.ecommerce.application.service.usecase;
+package com.blossom.ecommerce.application.usecase;
 
 import com.blossom.ecommerce.application.dto.response.SalesChartResponse;
 import com.blossom.ecommerce.application.usecase.GetSalesChartUseCase;
